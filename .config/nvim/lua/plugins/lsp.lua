@@ -1,13 +1,15 @@
 return {
   {
     'neovim/nvim-lspconfig',
-    ft = { 'go', 'lua', 'typescript', 'sol', 'solidity' },
+    ft = { 'c', 'go', 'lua', 'typescript', 'sol', 'solidity', 'ak' },
     config = function()
       vim.lsp.enable({
+        'clangd',
         'solidity_ls_nomicfoundation',
         'gopls',
         'lua_ls',
         'ts_ls',
+        'aiken',
       })
     end,
 
@@ -23,7 +25,7 @@ return {
         desc = 'Show hover documentation',
       },
       {
-        '<C-m>',
+        '<C-k>',
         vim.lsp.buf.code_action,
         desc = 'Code action',
       },

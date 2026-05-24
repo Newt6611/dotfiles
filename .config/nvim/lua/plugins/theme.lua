@@ -3,11 +3,15 @@ return {
   lazy = false,
   priority = 1000,
   opts = { 
-    transparent = true,
+    on_colors = function(colors)
+      colors.bg = "#000000"
+      colors.bg_dark = "#000000"
+    end,
+    -- transparent = true,
     styles = {
       -- Background styles. Can be "dark", "transparent" or "normal"
       sidebars = "transparent",
       floats = "transparent",
+      },
     },
-  },
-}
+  }

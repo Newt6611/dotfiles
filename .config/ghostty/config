@@ -2,6 +2,8 @@
 font-family = JetBrainsMono Nerd Font Mono
 
 theme = TokyoNight Night
+background = #000000
+foreground = #c0caf5
 
 font-size = 24
 
@@ -9,8 +11,8 @@ shell-integration-features = no-cursor
 
 cursor-style = block
 
-background-opacity = 0.8
-background-blur-radius = 15
+# background-opacity = 0.8
+# background-blur-radius = 15
 
 window-decoration = false
 

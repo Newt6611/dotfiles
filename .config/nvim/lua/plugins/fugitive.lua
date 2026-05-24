@@ -3,6 +3,7 @@ return {
     'tpope/vim-fugitive',
     keys = {
       { '<leader>gg', '<cmd>Git<cr>', desc = 'Open Fugitive' },
+      { '<leader>dv', '<cmd>Gvdiffsplit<cr>', desc = 'Open Fugitive Verticle Diff Split' },
     },
   },
   {

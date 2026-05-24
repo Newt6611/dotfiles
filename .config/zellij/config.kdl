@@ -50,7 +50,7 @@ keybinds clear-defaults=true {
         bind "l" { GoToNextTab; }
         bind "n" { NewTab; SwitchToMode "normal"; }
         bind "r" { SwitchToMode "renametab"; TabNameInput 0; }
-        bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
+        // bind "s" { ToggleActiveSyncTab; SwitchToMode "normal"; }
         bind "Ctrl t" { SwitchToMode "normal"; }
         bind "x" { CloseTab; SwitchToMode "normal"; }
         bind "tab" { ToggleTab; }
@@ -271,6 +271,12 @@ plugins {
 // eg. "file:/path/to/my-plugin.wasm"
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins {
+    "https://github.com/dj95/zjstatus/releases/latest/download/zjframes.wasm" {
+        hide_frame_for_single_pane       "true"
+        hide_frame_except_for_search     "true"
+        hide_frame_except_for_scroll     "true"
+        hide_frame_except_for_fullscreen "true"
+    }
 }
  
 // Use a simplified UI without special fonts (arrow glyphs)
@@ -282,8 +288,24 @@ simplified_ui true
  
 // Choose the theme that is specified in the themes section.
 // Default: default
-// 
-theme "tokyo-night-dark"
+themes {
+    black {
+        bg "#000000"
+        fg "#c0caf5"
+
+        black "#000000"
+        red "#f7768e"
+        green "#9ece6a"
+        yellow "#e0af68"
+        blue "#7aa2f7"
+        magenta "#bb9af7"
+        cyan "#7dcfff"
+        white "#a9b1d6"
+
+        orange "#ff9e64"
+    }
+}
+theme "black"
  
 // Choose the base input mode of zellij.
 // Default: normal

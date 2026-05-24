@@ -42,3 +42,8 @@ map('n', '<leader>ud', function ()
   vim.cmd.packadd('nvim.undotree')
   require('undotree').open()
 end, { desc = 'Toggle Builtin Undotree'})
+
+-- Editable git tag
+map('n', '<leader>gt', function ()
+  vim.cmd('!git tag')
+end, { desc = 'Open editable git tag'})

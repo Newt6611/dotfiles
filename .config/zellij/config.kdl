@@ -279,27 +279,25 @@ load_plugins { }
 // 
 simplified_ui true
  
-// Choose the theme that is specified in the themes section.
-// Default: default
 themes {
-    black {
-        bg "#000000"
-        fg "#c0caf5"
+    paper {
+        bg "#F2ECE4"
+        fg "#4C4F69"
 
-        black "#000000"
-        red "#f7768e"
-        green "#9ece6a"
-        yellow "#e0af68"
-        blue "#7aa2f7"
-        magenta "#bb9af7"
-        cyan "#7dcfff"
-        white "#a9b1d6"
-
-        orange "#ff9e64"
+        black "#D7D2CB"
+        red "#C65D4A"
+        green "#6F8F5F"
+        yellow "#B58900"
+        blue "#5B7FA3"
+        magenta "#8A6DAF"
+        cyan "#5E8D87"
+        white "#FAF7F2"
+        orange "#D08770"
     }
 }
-theme "black"
- 
+
+theme "paper"
+
 // Choose the base input mode of zellij.
 // Default: normal
 // 
@@ -343,7 +341,7 @@ default_mode "normal"
 //   - true (default, enabled)
 //   - false
 // 
-pane_frames false
+pane_frames true
  
 // When attaching to an existing session with other users,
 // should the session be mirrored (true)

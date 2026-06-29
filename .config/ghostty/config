@@ -1,9 +1,10 @@
 
 font-family = JetBrainsMono Nerd Font Mono
 
-theme = TokyoNight Night
-background = #000000
-foreground = #c0caf5
+# theme = TokyoNight Night
+theme = Rose Pine Dawn
+# background = #000000
+# foreground = #c0caf5
 
 font-size = 24
 

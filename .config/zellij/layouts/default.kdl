@@ -2,36 +2,78 @@ layout {
     pane split_direction="vertical" {
         pane
     }
-
-    pane size=1 borderless=true {
+    pane size=2 borderless=true {
         plugin location="file:/Users/newt/dotfiles/.config/zellij/layouts/zjstatus.wasm" {
+            // Nord theme                          
+            color_bg "#F2ECE4"
+            color_fg "#4C4F69"
+
+            color_black "#D7D2CB"
+            color_red "#C65D4A"
+            color_green "#6F8F5F"
+            color_yellow "#B58900"
+            color_blue "#5B7FA3"
+            color_magenta "#8A6DAF"
+            color_cyan "#5E8D87"
+            color_white "#FAF7F2"
+            color_orange "#D08770"
+
+            format_left   "{mode}#[bg=$bg] {tabs}"
+            // format_center "#[bg=$bg,fg=$fg] Zellij: #[bg=$bg,fg=$fg]{session}"
+            format_right  "{datetime}"
+            format_space  "#[bg=$bg]"
+            format_hide_on_overlength "false"
+            format_precedence "crl"
+
+            border_enabled  "false"
+            border_char     "|"
+            border_format   "#[fg=#6C7086]{char}"
+            border_position "top"
+
             // hide_frame_for_single_pane "true"
 
-            format_left  "{mode}#[fg=#89B4FA,bg=#181825,bold] {session}#[bg=#181825] {tabs}"
-            format_right "{command_kubectx}#[fg=#424554,bg=#181825]::{command_kubens}{datetime}"
-            format_space "#[bg=#181825]"
+            mode_normal        "#[bg=$green,fg=$bg,bold] NORMAL#[bg=$bg,fg=$green]"
+            mode_locked        "#[bg=$red,fg=$bg,bold] LOCKED #[bg=$bg,fg=$red]"
+            mode_resize        "#[bg=$blue,fg=$bg,bold] RESIZE#[bg=$bg,fg=$blue]"
+            mode_pane          "#[bg=$blue,fg=$bg,bold] PANE#[bg=$bg,fg=$blue]"
+            mode_tab           "#[bg=$yellow,fg=$bg,bold] TAB#[bg=$bg,fg=$yellow]"
+            mode_scroll        "#[bg=$blue,fg=$bg,bold] SCROLL#[bg=$bg,fg=$blue]"
+            mode_enter_search  "#[bg=$orange,fg=$bg,bold] ENT-SEARCH#[bg=$bg,fg=$orange]"
+            mode_search        "#[bg=$orange,fg=$bg,bold] SEARCHARCH#[bg=$bg,fg=$orange]"
+            mode_rename_tab    "#[bg=$yellow,fg=$bg,bold] RENAME-TAB#[bg=$bg,fg=$yellow]"
+            mode_rename_pane   "#[bg=$blue,fg=$bg,bold] RENAME-PANE#[bg=$bg,fg=$blue]"
+            mode_session       "#[bg=$blue,fg=$bg,bold] SESSION#[bg=$bg,fg=$blue]"
+            mode_move          "#[bg=$blue,fg=$bg,bold] MOVE#[bg=$bg,fg=$blue]"
+            mode_prompt        "#[bg=$blue,fg=$bg,bold] PROMPT#[bg=$bg,fg=$blue]"
+            mode_tmux          "#[bg=$magenta,fg=$bg,bold] TMUX#[bg=$bg,fg=$magenta]"
 
-            mode_normal          "#[bg=#89B4FA] "
-            mode_tmux            "#[bg=#ffc387] "
-            // mode_default_to_mode "tmux"
+            // formatting for inactive tabs
+            tab_normal              "#[bg=$bg,fg=$cyan]#[bg=$cyan,fg=$bg,bold]{index} #[bg=$bg,fg=$cyan,bold] {name}{floating_indicator}#[bg=$bg,fg=$bg,bold]"
+            tab_normal_fullscreen   "#[bg=$bg,fg=$cyan]#[bg=$cyan,fg=$bg,bold]{index} #[bg=$bg,fg=$cyan,bold] {name}{fullscreen_indicator}#[bg=$bg,fg=$bg,bold]"
+            tab_normal_sync         "#[bg=$bg,fg=$cyan]#[bg=$cyan,fg=$bg,bold]{index} #[bg=$bg,fg=$cyan,bold] {name}{sync_indicator}#[bg=$bg,fg=$bg,bold]"
 
-            tab_normal               "#[fg=#6C7086,bg=#181825] {index} {name} {fullscreen_indicator}{sync_indicator}{floating_indicator}"
-            tab_active               "#[fg=#9399B2,bg=#181825,bold,italic] {index} {name} {fullscreen_indicator}{sync_indicator}{floating_indicator}"
-            tab_fullscreen_indicator "□ "
-            tab_sync_indicator       "  "
-            tab_floating_indicator   "󰉈 "
+            // formatting for the current active tab
+            tab_active              "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$bg,fg=$yellow,bold] {name}{floating_indicator}#[bg=$bg,fg=$bg,bold]"
+            tab_active_fullscreen   "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$bg,fg=$yellow,bold] {name}{fullscreen_indicator}#[bg=$bg,fg=$bg,bold]"
+            tab_active_sync         "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$bg,fg=$yellow,bold] {name}{sync_indicator}#[bg=$bg,fg=$bg,bold]"
 
-            command_kubectx_command  "kubectx -c"
-            command_kubectx_format   "#[fg=#6C7086,bg=#181825,italic] {stdout}"
-            command_kubectx_interval "2"
+            // separator between the tabs
+            tab_separator           "#[bg=$bg] "
 
-            command_kubens_command  "kubens -c"
-            command_kubens_format   "#[fg=#6C7086,bg=#181825]{stdout} "
-            command_kubens_interval "2"
+            // indicators
+            tab_sync_indicator       " "
+            tab_fullscreen_indicator " 󰊓"
+            tab_floating_indicator   " 󰹙"
 
-            datetime          "#[fg=#9399B2,bg=#181825] {format} "
-            datetime_format   "%A, %d %b %Y %H:%M"
+            command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
+            command_git_branch_format      "#[fg=$blue] {stdout} "
+            command_git_branch_interval    "10"
+            command_git_branch_rendermode  "static"
+
+            datetime        "#[fg=$fg] {format} "
+            datetime_format "%Y-%m-%d %H:%M"
             datetime_timezone "Asia/Taipei"
         }
     }
+    children
 }

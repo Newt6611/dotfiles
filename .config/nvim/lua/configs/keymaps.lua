@@ -45,5 +45,5 @@ end, { desc = 'Toggle Builtin Undotree'})
 
 -- Editable git tag
 map('n', '<leader>gt', function ()
-  vim.cmd('!git tag')
-end, { desc = 'Open editable git tag'})
+  vim.cmd('TagHistory')
+end, { desc = 'Open git tag history'})

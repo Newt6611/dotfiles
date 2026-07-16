@@ -1,12 +1,12 @@
 
-font-family = JetBrainsMono Nerd Font Mono
+font-family = JetBrainsMono Nerd Font
 
-# theme = TokyoNight Night
-theme = Rose Pine Dawn
-# background = #000000
-# foreground = #c0caf5
+theme = TokyoNight Night
+background = #000000
+foreground = #c0caf5
 
-font-size = 24
+font-size = 20
+font-thicken = true
 
 shell-integration-features = no-cursor
 
@@ -19,5 +19,5 @@ window-decoration = false
 
 window-save-state = always
 
-# initial-command = /bin/zsh -l -c 'zellij -l welcome'
-keybind = shift+enter=text:\x1b\r
+# for delete whole word with alt
+keybind = option+backspace=text:\x1b\x7f

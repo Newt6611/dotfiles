@@ -138,16 +138,16 @@ keybinds clear-defaults=true {
         }
     }
     shared_except "locked" {
-        bind "Alt +" { Resize "Increase"; }
-        bind "Alt -" { Resize "Decrease"; }
-        bind "Alt =" { Resize "Increase"; }
-        bind "Alt [" { PreviousSwapLayout; }
-        bind "Alt ]" { NextSwapLayout; }
-        bind "Alt f" { ToggleFloatingPanes; }
+        // bind "Alt +" { Resize "Increase"; }
+        // bind "Alt -" { Resize "Decrease"; }
+        // bind "Alt =" { Resize "Increase"; }
+        // bind "Alt [" { PreviousSwapLayout; }
+        // bind "Alt ]" { NextSwapLayout; }
+        // bind "Alt f" { ToggleFloatingPanes; }
         bind "Ctrl g" { SwitchToMode "locked"; }
-        bind "Alt i" { MoveTab "left"; }
-        bind "Alt n" { NewPane; }
-        bind "Alt o" { MoveTab "right"; }
+        // bind "Alt i" { MoveTab "left"; }
+        // bind "Alt n" { NewPane; }
+        // bind "Alt o" { MoveTab "right"; }
         bind "Ctrl q" { Quit; }
     }
     shared_except "locked" "move" {
@@ -191,8 +191,8 @@ keybinds clear-defaults=true {
         bind "x" { CloseFocus; SwitchToMode "normal"; }
     }
     shared_among "scroll" "search" {
-        bind "PageDown" { PageScrollDown; }
-        bind "PageUp" { PageScrollUp; }
+        bind "J" { PageScrollDown; }
+        bind "K" { PageScrollUp; }
         bind "left" { PageScrollUp; }
         bind "down" { ScrollDown; }
         bind "up" { ScrollUp; }
@@ -280,23 +280,25 @@ load_plugins { }
 simplified_ui true
  
 themes {
-    paper {
-        bg "#F2ECE4"
-        fg "#4C4F69"
+    black {
+        bg "#000000"
+        fg "#D0D0D0"
 
-        black "#D7D2CB"
-        red "#C65D4A"
-        green "#6F8F5F"
-        yellow "#B58900"
-        blue "#5B7FA3"
-        magenta "#8A6DAF"
-        cyan "#5E8D87"
-        white "#FAF7F2"
-        orange "#D08770"
+        black "#D0D0D0"
+
+        red "#E06C75"
+        green "#98C379"
+        yellow "#E5C07B"
+        blue "#61AFEF"
+        magenta "#C678DD"
+        cyan "#56B6C2"
+        orange "#D19A66"
+
+        white "#3A3A3A"
     }
 }
 
-theme "paper"
+theme "default"
 
 // Choose the base input mode of zellij.
 // Default: normal
@@ -315,7 +317,7 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 // 
-// default_layout "compact"
+default_layout "newt"
  
 // The folder in which Zellij will look for layouts
 // (Requires restart)

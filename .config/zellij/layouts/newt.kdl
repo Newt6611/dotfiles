@@ -4,18 +4,16 @@ layout {
     }
     pane size=2 borderless=true {
         plugin location="file:/Users/newt/dotfiles/.config/zellij/layouts/zjstatus.wasm" {
-            // Nord theme                          
-            color_bg "#F2ECE4"
-            color_fg "#4C4F69"
-
-            color_black "#D7D2CB"
-            color_red "#C65D4A"
-            color_green "#6F8F5F"
-            color_yellow "#B58900"
-            color_blue "#5B7FA3"
-            color_magenta "#8A6DAF"
-            color_cyan "#5E8D87"
-            color_white "#FAF7F2"
+            color_fg "#616e88" //= Brightest + 10% - "#4C566A" = Brightest - "#434C5E" = Bright
+            color_bg "#2E3440"
+            color_black "#3B4252"
+            color_red "#BF616A"
+            color_green "#A3BE8C"
+            color_yellow "#EBCB8B"
+            color_blue "#81A1C1"
+            color_magenta "#B48EAD"
+            color_cyan "#88C0D0"
+            color_white "#E5E9F0"
             color_orange "#D08770"
 
             format_left   "{mode}#[bg=$bg] {tabs}"

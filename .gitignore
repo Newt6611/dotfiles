@@ -1,4 +1,10 @@
 .config/github-copilot
 .config/.foundry
+.config/herdr/herdr-client.log
+.config/herdr/herdr-client.sock
+.config/herdr/herdr-server.log
+.config/herdr/herdr.sock
+.config/herdr/plugins/github/
+
 /.config/nvim/nvim-pack-lock.json
 /.config/nvim/nvim-pack-lock.json

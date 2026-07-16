@@ -10,6 +10,7 @@ return {
         'lua_ls',
         'ts_ls',
         'aiken',
+        'gdscript',
       })
     end,
 

@@ -1,0 +1,3 @@
+[keys]
+up = ["up", "k"]
+down = ["down", "j"]

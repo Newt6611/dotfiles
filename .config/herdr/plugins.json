@@ -1,0 +1,155 @@
+[
+  {
+    "plugin_id": "herdr-tab-title",
+    "name": "Herdr Tab Title",
+    "version": "0.1.0",
+    "min_herdr_version": "0.7.0",
+    "description": "Automatically formats Herdr tab titles.",
+    "manifest_path": "/Users/newt/dotfiles/.config/herdr/plugins/github/herdr-tab-title-7bbec35225f1/herdr-plugin.toml",
+    "plugin_root": "/Users/newt/dotfiles/.config/herdr/plugins/github/herdr-tab-title-7bbec35225f1",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "build": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--release"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "refresh",
+        "title": "Refresh tab titles",
+        "contexts": [
+          "workspace"
+        ],
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "on": "tab.closed",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "tab.created",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "tab.focused",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "tab.renamed",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "workspace.closed",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "workspace.created",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "workspace.focused",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      },
+      {
+        "on": "workspace.renamed",
+        "command": [
+          "target/release/herdr-tab-title"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "github",
+      "owner": "Newt6611",
+      "repo": "herdr-tab-title",
+      "resolved_commit": "a0827ebeec57d544bed005189a03b29e24be6a65",
+      "managed_path": "/Users/newt/.config/herdr/plugins/github/herdr-tab-title-7bbec35225f1",
+      "installed_unix_ms": 1783495299229
+    }
+  },
+  {
+    "plugin_id": "herdr-beacon",
+    "name": "Herdr Beacon",
+    "version": "0.1.0",
+    "min_herdr_version": "0.7.0",
+    "description": "Keyboard-first workspace navigator for Herdr.",
+    "manifest_path": "/Users/newt/dev/herdr-beacon/herdr-plugin.toml",
+    "plugin_root": "/Users/newt/dev/herdr-beacon",
+    "enabled": true,
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "build": [
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--release"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "open",
+        "title": "Open Beacon",
+        "contexts": [
+          "workspace"
+        ],
+        "command": [
+          "herdr",
+          "plugin",
+          "pane",
+          "open",
+          "--plugin",
+          "herdr-beacon",
+          "--entrypoint",
+          "beacon",
+          "--placement",
+          "overlay",
+          "--focus"
+        ]
+      }
+    ],
+    "panes": [
+      {
+        "id": "beacon",
+        "title": "Beacon",
+        "placement": "overlay",
+        "command": [
+          "/Users/newt/dev/herdr-beacon/target/release/herdr-beacon"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "local"
+    }
+  }
+]

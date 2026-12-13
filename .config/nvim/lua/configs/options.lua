@@ -2,6 +2,7 @@ local o = vim.opt
 local g = vim.g
 
 o.termguicolors = true
+o.guicursor = "a:block"
 
 o.number = true
 o.relativenumber = true
@@ -24,3 +25,9 @@ o.expandtab = true
 o.softtabstop = 4
 
 g.mapleader = ' '
+
+o.tags = {
+  "./tags",
+  "tags",
+  "./tags;",
+}

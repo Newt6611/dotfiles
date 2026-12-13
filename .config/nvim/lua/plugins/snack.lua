@@ -1,6 +1,9 @@
 return {
   'folke/snacks.nvim',
   opts = {
+    lazygit = {
+      enabled = true,
+    },
     picker = {
       enabled = true,
       win = {
@@ -43,6 +46,11 @@ return {
       '<leader>pb',
       function() Snacks.picker.buffers() end,
       desc = 'Buffers',
+    },
+    {
+      '<leader>lg',
+      function() Snacks.lazygit() end,
+      desc = 'LazyGit',
     },
   },
 }
